@@ -8,7 +8,7 @@ const foodsound=new Audio('food.mp3');
 const gameOverSound=new Audio('gameover.mp3');
 const movesound=new Audio('move.mp3');
 const musicSound=new Audio('music.mp3');
-let speed =5 ;
+let speed =8 ;
 let score=0;
 let lastPaintTime=0;
 let snakeArr=[
@@ -54,6 +54,14 @@ function gameEngine(){
     //if u have eaten the food increment the food and regenerate the food
     if(snakeArr[0].y===food.y && snakeArr[0].x===food.x){
         foodsound.play();
+        score +=1;
+        if(score>hiscoreval){
+            hiscoreval=score;
+                localStorage.setItem("hiscore",JSON.stringify(hiscoreval));
+                hiScoreBox.innerHTML="hiScore : " + hiscoreval;
+
+        }
+        scoreBox.innerHTML="Score :" + score;
         snakeArr.unshift({x:snakeArr[0].x+inputDir.x,y:snakeArr[0].y+inputDir.y});
         let a=2;
         let b=16;//so that food stay in betweeen
@@ -98,10 +106,20 @@ snakeArr[0].y +=inputDir.y;
         foodElement.classList.add('food');
         board.appendChild(foodElement);
 
+
+}
+//main logic 
+
+let hiscore = localStorage.getItem("hiscore");
+if(hiscore === null){
+    let hiscoreval = 0;
+    localStorage.setItem("hiscore", JSON.stringify(hiscoreval));
+}
+else{
+    hiscoreval = JSON.parse(hiscore);
+    hiScoreBox.innerHTML = "HiScore: " + hiscore;
 }
 
-
-//main logic 
 window.requestAnimationFrame(main);
 window.addEventListener('keydown',e=>{
     inputDir={x:0,y:1}//start game 
